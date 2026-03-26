@@ -3,19 +3,21 @@ package main
 import (
 	"os"
 	"strings"
+	"fmt"
 )
 
-func GenerateAscii(text string, banner string) (string, error) {
+func GenerateAscii(text string) string {
 
 	if text == "" {
-		return "", nil
+		return ""
 	}
 
-	fileName := banner + ".txt"
+	//fileName := banner + ".txt"
 
-	data, err := os.ReadFile(fileName)
+	data, err := os.ReadFile("thinkertoy.txt")
 	if err != nil {
-		return "", err
+		fmt.Println("err")
+	
 	}
 
 	lines := strings.Split(string(data), "\n")
@@ -25,14 +27,18 @@ func GenerateAscii(text string, banner string) (string, error) {
 
 	var result strings.Builder
 
-	for p, part := range parts {
+	for _, part := range parts {
 
+		if part == "" {
+			result.WriteString("\n")
+			continue
+		}
 		// print ASCII block for this part
 		for i := 0; i < 8; i++ {
 
 			for _, char := range part {
 
-				index := (int(char) - 32) * 9
+				index := (int(char) - 32) * 9 +1
 				result.WriteString(lines[index+i])
 			}
 
@@ -40,10 +46,10 @@ func GenerateAscii(text string, banner string) (string, error) {
 		}
 
 		// add blank line between blocks (except last one)
-		if p != len(parts)-1 {
-			result.WriteString("\n")
-		}
+		// if p != len(parts)-1 {
+		// 	result.WriteString("\n")
+		// }
 	}
 
-	return result.String(), nil
+	return result.String()
 }

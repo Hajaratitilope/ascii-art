@@ -7,19 +7,19 @@ import (
 
 func main() {
 
-	if len(os.Args) != 3 {
-		fmt.Println("Usage: go run . \"text\" banner")
+	if len(os.Args) != 2 {
+		fmt.Println("Usage: go run . \"text\"")
 		return
 	}
 
 	text := os.Args[1]
-	banner := os.Args[2]
+	//banner := os.Args[2]
 
-	output, err := GenerateAscii(text, banner)
-	if err != nil {
-		fmt.Println("Error:", err)
-		return
-	}
+	output := GenerateAscii(text)
+	// if err != nil {
+	// 	fmt.Println("Error")
+	// 	return
+	// }
 
 	fmt.Print(output)
 }
