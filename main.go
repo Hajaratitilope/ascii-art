@@ -12,6 +12,10 @@ func main() {
 	}
 
 	text := os.Args[1]
+	if text == "\\n" {
+		fmt.Println()
+		return
+	}
 	output := GenerateAscii(text)
 
 	fmt.Print(output)
