@@ -3,52 +3,49 @@ package main
 import (
 	"os"
 	"strings"
-	"fmt"
+)
+
+const (
+	asciiHeight = 8
+	charOffset  = 32
+	blockSize   = 9
+	bannerFile  = "standard.txt"
 )
 
 func GenerateAscii(text string) string {
-
 	if text == "" {
 		return ""
 	}
 
-	//fileName := banner + ".txt"
-
-	data, err := os.ReadFile("thinkertoy.txt")
+	data, err := os.ReadFile(bannerFile)
 	if err != nil {
-		fmt.Println("err")
-	
+		return "" // fail silently
 	}
 
 	lines := strings.Split(string(data), "\n")
-
-	// split input by "\n"
 	parts := strings.Split(text, "\\n")
 
 	var result strings.Builder
 
 	for _, part := range parts {
-
 		if part == "" {
 			result.WriteString("\n")
 			continue
 		}
-		// print ASCII block for this part
-		for i := 0; i < 8; i++ {
 
+		for row := 0; row < asciiHeight; row++ {
 			for _, char := range part {
+				index := (int(char)-charOffset)*blockSize + 1
 
-				index := (int(char) - 32) * 9 +1
-				result.WriteString(lines[index+i])
+				// guard against invalid characters
+				if index+row >= len(lines) || index < 0 {
+					continue
+				}
+
+				result.WriteString(lines[index+row])
 			}
-
 			result.WriteString("\n")
 		}
-
-		// add blank line between blocks (except last one)
-		// if p != len(parts)-1 {
-		// 	result.WriteString("\n")
-		// }
 	}
 
 	return result.String()

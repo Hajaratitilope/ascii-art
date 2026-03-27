@@ -8,33 +8,17 @@ import (
 // Test that a single letter produces some ASCII output
 func TestSingleLetter(t *testing.T) {
 
-	output, err := GenerateAscii("A", "standard")
-	if err != nil {
-		t.Fatal("Unexpected error:", err)
-	}
+	output := GenerateAscii("A")
 
 	if output == "" {
 		t.Error("Expected ASCII output for letter A")
 	}
 }
 
-// Test that using an invalid banner returns an error
-func TestInvalidBanner(t *testing.T) {
-
-	_, err := GenerateAscii("A", "banana")
-
-	if err == nil {
-		t.Error("Expected an error for invalid banner name")
-	}
-}
-
 // Test that empty input returns empty output
 func TestEmptyInput(t *testing.T) {
 
-	output, err := GenerateAscii("", "standard")
-	if err != nil {
-		t.Fatal(err)
-	}
+	output := GenerateAscii("")
 
 	if output != "" {
 		t.Error("Expected empty output for empty input")
@@ -44,10 +28,7 @@ func TestEmptyInput(t *testing.T) {
 // Test that a word works
 func TestWordInput(t *testing.T) {
 
-	output, err := GenerateAscii("HELLO", "standard")
-	if err != nil {
-		t.Fatal(err)
-	}
+	output := GenerateAscii("HELLO")
 
 	if output == "" {
 		t.Error("Expected ASCII output for word HELLO")
@@ -57,10 +38,7 @@ func TestWordInput(t *testing.T) {
 // Test that a sentence with spaces works
 func TestSentenceInput(t *testing.T) {
 
-	output, err := GenerateAscii("HELLO WORLD", "standard")
-	if err != nil {
-		t.Fatal(err)
-	}
+	output := GenerateAscii("HELLO WORLD")
 
 	if output == "" {
 		t.Error("Expected ASCII output for sentence")
@@ -70,10 +48,7 @@ func TestSentenceInput(t *testing.T) {
 // ASCII letters should always be 8 lines tall
 func TestAsciiHeight(t *testing.T) {
 
-	output, err := GenerateAscii("HI", "standard")
-	if err != nil {
-		t.Fatal(err)
-	}
+	output := GenerateAscii("HI")
 
 	lines := strings.Split(strings.TrimSuffix(output, "\n"), "\n")
 
